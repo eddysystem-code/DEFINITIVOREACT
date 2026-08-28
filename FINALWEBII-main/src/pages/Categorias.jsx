@@ -1,0 +1,3 @@
+import { Link } from 'react-router-dom'; import productos from '../data/productos.json';
+const icons={Computadores:'💻',Celulares:'📱',Audio:'🎧',Accesorios:'⌨️',Gaming:'🎮'};
+export default function Categorias(){const cats=[...new Set(productos.map(p=>p.categoria))]; return <main className="section"><div className="page-title"><span className="eyebrow">CATEGORÍAS</span><h1>Compra por categoría</h1><p>Encuentra rápidamente lo que estás buscando.</p></div><div className="category-grid">{cats.map(c=><Link to={'/productos'} key={c} className="category-card"><span>{icons[c]}</span><h2>{c}</h2><p>{productos.filter(p=>p.categoria===c).length} productos disponibles</p><b>Explorar →</b></Link>)}</div></main>}

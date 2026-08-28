@@ -1,0 +1,2 @@
+import { useCarrito } from '../context/CarritoContext';
+export default function ProductoCard({producto}){ const {agregar}=useCarrito(); return <article className="product-card"><div className="product-image">{producto.icono}{producto.destacado&&<span>DESTACADO</span>}</div><div className="product-info"><small>{producto.categoria}</small><h3>{producto.nombre}</h3><p>{producto.descripcion}</p><div className="product-bottom"><strong>${producto.precio.toLocaleString('es-CO')}</strong><button onClick={()=>agregar(producto)}>Agregar 🛒</button></div></div></article> }
